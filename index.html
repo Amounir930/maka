@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دار مكة لتحفيظ القرآن الكريم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" alt="لوجو دار مكة" class="logo-img">
+                دار مكة
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-view="dashboard">لوحة التحكم</li>
+                <li class="nav-item" data-view="students">الطلاب</li>
+                <li class="nav-item" data-view="attendance">كشف الحضور</li>
+                <li class="nav-item" data-view="followup">متابعة الطلاب</li>
+                <li class="nav-item" data-view="finance">الحسابات</li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem;">
+                v1.0 - يعمل بدون إنترنت
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content" id="view-container">
+            <!-- سيتم تحميل المحتوى هنا بواسطة JavaScript -->
+        </main>
+    </div>
+
+    <!-- نافذة إضافة طالب جديد -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">تسجيل طالب جديد</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label>اسم الطالب</label>
+                    <input type="text" name="name" required placeholder="الاسم الرباعي">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>السن</label>
+                        <input type="number" name="age" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم تليفون ولي الأمر</label>
+                        <input type="text" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>النشاط</label>
+                    <select name="activity" required>
+                        <option value="دورة مكثفة">دورة مكثفة (9-12)</option>
+                        <option value="حلقات قرانية">حلقات قرانية</option>
+                        <option value="علوم شرعية">علوم شرعية (7-9)</option>
+                        <option value="نور بيان">نور بيان (5-7)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>نظام الحضور</label>
+                    <select name="system" id="systemSelect" required>
+                        <option value="يومي">حضور كلي (يومي)</option>
+                        <option value="3 أيام">نظام 3 أيام</option>
+                        <option value="يومين">نظام يومين</option>
+                        <option value="يوم واحد">نظام يوم واحد</option>
+                        <option value="5 أيام">نظام 5 أيام</option>
+                        <option value="4 أيام">نظام 4 أيام</option>
+                    </select>
+                </div>
+                <div class="form-group" id="subSystemGroup" style="display: none;">
+                    <label>تحديد المواعيد</label>
+                    <select name="subSystem" id="subSystemSelect">
+                        <!-- سيتم ملؤه بواسطة JS -->
+                    </select>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; background: #f1f5f9; padding: 0.5rem; border-radius: 8px;">
+                    <input type="checkbox" name="isExempt" id="exemptCheck" style="width: auto;">
+                    <label for="exemptCheck" style="margin-bottom: 0;">طالب معفي من الدفع (مجاني)</label>
+                </div>
+                <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid var(--border);">
+                <div id="paymentSection" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>قيمة الاشتراك</label>
+                        <input type="number" name="price" id="priceInput" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>المبلغ المدفوع</label>
+                        <input type="number" name="paid" id="paidInput" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>خصم</label>
+                        <input type="number" name="discount" value="0">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">حفظ البيانات</button>
+                    <button type="button" class="btn btn-danger" onclick="document.getElementById('studentModal').style.display='none'">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // منطق تغيير خيارات الأنظمة الفرعية
+        const systemSelect = document.getElementById('systemSelect');
+        const subSystemGroup = document.getElementById('subSystemGroup');
+        const subSystemSelect = document.getElementById('subSystemSelect');
+
+        systemSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            subSystemGroup.style.display = 'block';
+            subSystemSelect.innerHTML = '';
+
+            if (val === '3 أيام') {
+                subSystemSelect.innerHTML = `
+                    <option value="سبت-اثنين-أربعاء">سبت، اثنين، أربعاء</option>
+                    <option value="أحد-ثلاثاء-خميس">أحد، ثلاثاء، خميس</option>
+                `;
+            } else if (val === 'يومين') {
+                subSystemSelect.innerHTML = `
+                    <option value="سبت-ثلاثاء">سبت، ثلاثاء</option>
+                    <option value="أحد-أربعاء">أحد، أربعاء</option>
+                    <option value="اثنين-خميس">اثنين، خميس</option>
+                `;
+            } else if (val === 'يوم واحد') {
+                subSystemSelect.innerHTML = `
+                    <option value="السبت">السبت</option>
+                    <option value="الأحد">الأحد</option>
+                    <option value="الاثنين">الاثنين</option>
+                    <option value="الثلاثاء">الثلاثاء</option>
+                    <option value="الأربعاء">الأربعاء</option>
+                    <option value="الخميس">الخميس</option>
+                `;
+            } else {
+                subSystemGroup.style.display = 'none';
+            }
+        });
+
+        // منطق التعامل مع الطالب المعفي
+        const exemptCheck = document.getElementById('exemptCheck');
+        const paymentSection = document.getElementById('paymentSection');
+        exemptCheck.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                paymentSection.style.display = 'none';
+                document.getElementById('priceInput').value = 0;
+                document.getElementById('paidInput').value = 0;
+            } else {
+                paymentSection.style.display = 'grid';
+            }
+        });
+    </script>
+</body>
+</html>
