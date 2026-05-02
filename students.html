@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلاب - دار مكة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" class="logo-img" alt="شعار دار مكة">
+                <span>دار مكة</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+                    <li><a href="students.html" class="nav-item active">إدارة الطلاب</a></li>
+                    <li><a href="attendance.html" class="nav-item">سجل الحضور</a></li>
+                    <li><a href="progress.html" class="nav-item">سجل التقدم</a></li>
+                    <li><a href="results.html" class="nav-item">المتابعة الأكاديمية</a></li>
+                    <li><a href="finance.html" class="nav-item">الشؤون المالية</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <header>
+                <h1>قائمة الطلاب</h1>
+                <button class="btn btn-primary" id="addStudentBtn">إضافة طالب جديد</button>
+            </header>
+
+            <div class="card" style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; margin-bottom: 1rem; background: #f8fafc;">
+                <div style="flex: 1; max-width: 300px; border-left: 1px solid #ddd; padding-left: 1rem;">
+                    <input type="text" id="studentSearch" placeholder="ابحث بالاسم..." style="width: 100%; padding: 0.4rem 0.8rem; border-radius: 4px; border: 1px solid #ddd; font-size: 0.85rem;">
+                </div>
+                <div style="display:flex; gap:0.3rem; overflow-x:auto; padding-bottom: 0;" id="activityTabs">
+                    <button class="btn btn-primary" onclick="switchTab('الكل')">الكل</button>
+                    <button class="btn btn-light" onclick="switchTab('دورة مكثفة')">دورة مكثفة</button>
+                    <button class="btn btn-light" onclick="switchTab('حلقات قرانية')">حلقات قرانية</button>
+                    <button class="btn btn-light" onclick="switchTab('علوم شرعية')">علوم شرعية</button>
+                    <button class="btn btn-light" onclick="switchTab('نور البيان')">نور البيان</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th onclick="requestSort('name')" style="cursor:pointer;">الاسم ↕</th>
+                            <th onclick="requestSort('age')" style="cursor:pointer;">السن ↕</th>
+                            <th>التليفون</th>
+                            <th onclick="requestSort('activity')" style="cursor:pointer;">الموعد ↕</th>
+                            <th>الحالة المالية</th>
+                            <th>عمليات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم ملء البيانات بواسطة JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة إضافة/تعديل طالب -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('studentModal')">&times;</span>
+            <h2 id="modalTitle">تسجيل طالب جديد</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label>اسم الطالب</label>
+                    <input type="text" name="name" required placeholder="الاسم الرباعي">
+                </div>
+                
+                <div class="grid-row">
+                    <div class="form-group">
+                        <label>السن</label>
+                        <input type="number" name="age" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم تليفون ولي الأمر</label>
+                        <input type="text" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="activity-selection-container">
+                    <label>الأنشطة المشترك بها</label>
+                    <div class="activity-grid">
+                        <label class="activity-item"><span>دورة مكثفة</span><input type="checkbox" name="activity" value="دورة مكثفة" onchange="toggleActivityFields(this)"></label>
+                        <label class="activity-item"><span>حلقات قرانية</span><input type="checkbox" name="activity" value="حلقات قرانية" onchange="toggleActivityFields(this)"></label>
+                        <label class="activity-item"><span>علوم شرعية</span><input type="checkbox" name="activity" value="علوم شرعية" onchange="toggleActivityFields(this)"></label>
+                        <label class="activity-item"><span>نور البيان</span><input type="checkbox" name="activity" value="نور البيان" onchange="toggleActivityFields(this)"></label>
+                    </div>
+                </div>
+
+                <div id="activitiesDetailsContainer"></div>
+
+                <div style="background: #f1f5f9; padding: 0.8rem; border-radius: 8px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: flex-start; gap: 0.8rem;">
+                    <input type="checkbox" name="isExempt" id="exemptCheck" style="width:18px; height:18px;">
+                    <label for="exemptCheck" style="margin-bottom: 0;">طالب معفي من الدفع (مجاني)</label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn-save">حفظ البيانات</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal('studentModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة سجل الحفظ -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('progressModal')">&times;</span>
+            <h2>سجل الحفظ والمراجعة</h2>
+            <form id="progressForm">
+                <input type="hidden" name="studentId">
+                <div class="form-group"><label>التاريخ</label><input type="date" name="date" required></div>
+                <div class="form-group"><label>ما تم حفظه</label><input type="text" name="memorized" required></div>
+                <div class="form-group"><label>المراجعة</label><input type="text" name="reviewed"></div>
+                <div class="form-group"><label>الواجب القادم</label><input type="text" name="nextAssignment"></div>
+                <button type="submit" class="btn-save" style="width: 100%;">حفظ السجل</button>
+            </form>
+            <hr style="margin: 1rem 0;">
+            <h3>السجل السابق</h3>
+            <div id="progressHistory" style="max-height: 200px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="pages/students.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشؤون المالية - دار مكة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" class="logo-img" alt="شعار دار مكة">
+                <span>دار مكة</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+                    <li><a href="students.html" class="nav-item">إدارة الطلاب</a></li>
+                    <li><a href="attendance.html" class="nav-item">سجل الحضور</a></li>
+                    <li><a href="progress.html" class="nav-item">سجل التقدم</a></li>
+                    <li><a href="results.html" class="nav-item">المتابعة الأكاديمية</a></li>
+                    <li><a href="finance.html" class="nav-item active">الشؤون المالية</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>إدارة التحصيل المالي والاشتراكات</h1>
+            </header>
+
+            <div class="grid-row" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="card" style="margin-bottom:0; padding:1rem; border-right:4px solid var(--primary);">
+                    <h3 style="font-size:0.85rem; color:var(--text-muted);">إجمالي الطلاب</h3>
+                    <p id="statTotalStudents" style="font-size:1.4rem; font-weight:800; color:var(--primary);">0</p>
+                </div>
+                <div class="card" style="margin-bottom:0; padding:1rem; border-right:4px solid #4f46e5;">
+                    <h3 style="font-size:0.85rem; color:var(--text-muted);">المبلغ المطلوب</h3>
+                    <p id="statTotalRequired" style="font-size:1.4rem; font-weight:800; color:#4f46e5;">0 ج.م</p>
+                </div>
+                <div class="card" style="margin-bottom:0; padding:1rem; border-right:4px solid #10b981;">
+                    <h3 style="font-size:0.85rem; color:var(--text-muted);">المبلغ المدفوع</h3>
+                    <p id="statTotalPaid" style="font-size:1.4rem; font-weight:800; color:#10b981;">0 ج.م</p>
+                </div>
+                <div class="card" style="margin-bottom:0; padding:1rem; border-right:4px solid #ef4444;">
+                    <h3 style="font-size:0.85rem; color:var(--text-muted);">المبلغ المتبقي</h3>
+                    <p id="statTotalRemaining" style="font-size:1.4rem; font-weight:800; color:#ef4444;">0 ج.م</p>
+                </div>
+            </div>
+
+            <div class="card" style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; margin-bottom: 1rem; background: #f8fafc;">
+                    <button class="btn btn-primary" onclick="switchTab('الكل')">الكل</button>
+                    <button class="btn btn-light" onclick="switchTab('دورة مكثفة')">دورة مكثفة</button>
+                    <button class="btn btn-light" onclick="switchTab('حلقات قرانية')">حلقات قرانية</button>
+                    <button class="btn btn-light" onclick="switchTab('علوم شرعية')">علوم شرعية</button>
+                    <button class="btn btn-light" onclick="switchTab('نور البيان')">نور البيان</button>
+                </div>
+            </header>
+
+            <div class="card">
+                <table id="financeTable">
+                    <thead>
+                        <tr>
+                            <th onclick="requestSort('name')" style="cursor:pointer;">اسم الطالب ↕</th>
+                            <th onclick="requestSort('activity')" style="cursor:pointer;">النشاط ↕</th>
+                            <th onclick="requestSort('price')" style="cursor:pointer;">المبلغ المطلوب ↕</th>
+                            <th onclick="requestSort('paid')" style="cursor:pointer;">المبلغ المدفوع ↕</th>
+                            <th onclick="requestSort('remaining')" style="cursor:pointer;">المبلغ المتبقي ↕</th>
+                            <th onclick="requestSort('status')" style="cursor:pointer;">حالة السداد ↕</th>
+                            <th>عمليات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- تعبئة البيانات آلياً -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="pages/finance.js"></script>
+</body>
+</html>

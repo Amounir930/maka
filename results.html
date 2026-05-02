@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتابعة الأكاديمية - دار مكة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" class="logo-img" alt="شعار دار مكة">
+                <span>دار مكة</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+                    <li><a href="students.html" class="nav-item">إدارة الطلاب</a></li>
+                    <li><a href="attendance.html" class="nav-item">سجل الحضور</a></li>
+                    <li><a href="progress.html" class="nav-item">سجل التقدم</a></li>
+                    <li><a href="results.html" class="nav-item active">المتابعة الأكاديمية</a></li>
+                    <li><a href="finance.html" class="nav-item">الشؤون المالية</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>سجل الاختبارات والنتائج الأكاديمية</h1>
+                <button class="btn btn-primary" id="addResultBtn">إضافة نتيجة اختبار</button>
+            </header>
+
+            <div class="card" style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; margin-bottom: 1rem; background: #f8fafc;">
+                <div style="display:flex; gap:0.3rem; overflow-x:auto;" id="activityTabs">
+                    <button class="btn btn-primary" onclick="switchTab('الكل')">الكل</button>
+                    <button class="btn btn-light" onclick="switchTab('دورة مكثفة')">دورة مكثفة</button>
+                    <button class="btn btn-light" onclick="switchTab('حلقات قرانية')">حلقات قرانية</button>
+                    <button class="btn btn-light" onclick="switchTab('علوم شرعية')">علوم شرعية</button>
+                    <button class="btn btn-light" onclick="switchTab('نور البيان')">نور البيان</button>
+                </div>
+                <div style="margin-right:auto; font-size: 0.85rem; color: var(--text-muted);">
+                    تصفية نتائج الطلاب حسب القسم التعليمي
+                </div>
+            </div>
+
+            <div class="card">
+                <div id="resultsBoard">
+                    <!-- يتم عرض رصد الدرجات ولوحة الشرف آلياً هنا -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- مودال إضافة نتيجة اختبار (مختصرة) -->
+    <div id="examModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h2>تسجيل درجة اختبار</h2>
+            <form id="examForm">
+                <div class="form-group">
+                    <label>اسم الطالب</label>
+                    <input type="text" name="studentSearch" list="studentsList" required placeholder="ابحث بالاسم...">
+                    <datalist id="studentsList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>القسم / النشاط</label>
+                    <select name="activity" id="modalActivitySelect" required></select>
+                </div>
+                <div class="form-group">
+                    <label>مسمى الاختبار</label>
+                    <input type="text" name="examName" placeholder="مثال: اختبار شهر مايو" required>
+                </div>
+                <div class="grid-row">
+                    <div class="form-group">
+                        <label>الدرجة المئوية (%)</label>
+                        <input type="number" name="score" min="0" max="100" placeholder="0-100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" name="date" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-save">اعتماد الدرجة</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal('examModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="pages/results.js"></script>
+</body>
+</html>

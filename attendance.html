@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشف الحضور - دار مكة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" class="logo-img" alt="شعار دار مكة">
+                <span>دار مكة</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+                    <li><a href="students.html" class="nav-item">إدارة الطلاب</a></li>
+                    <li><a href="attendance.html" class="nav-item active">سجل الحضور</a></li>
+                    <li><a href="progress.html" class="nav-item">سجل التقدم</a></li>
+                    <li><a href="results.html" class="nav-item">المتابعة الأكاديمية</a></li>
+                    <li><a href="finance.html" class="nav-item">الشؤون المالية</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1 id="pageTitle">كشف الحضور اليومي</h1>
+            </header>
+
+            <div class="card" style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; margin-bottom: 1rem; background: #f8fafc;">
+                <div style="display: flex; gap: 0.5rem; align-items: center; border-left: 1px solid #ddd; padding-left: 1rem;">
+                    <label style="white-space: nowrap; font-size: 0.85rem;">🎯 الموعد:</label>
+                    <select id="timeFilter" style="padding: 0.3rem; border-radius: 4px; border: 1px solid #ddd; font-size: 0.85rem;">
+                        <option value="">-- الكل --</option>
+                        <option value="9:00 - 12:00">9:00 ص - 12:00 م</option>
+                        <option value="1:00 - 3:00">1:00 م - 3:00 م</option>
+                        <option value="3:00 - 5:00">3:00 م - 5:00 م</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:0.3rem; overflow-x:auto;" id="activityTabs">
+                    <button class="btn btn-primary" onclick="switchTab('الكل')">الكل</button>
+                    <button class="btn btn-light" onclick="switchTab('دورة مكثفة')">دورة مكثفة</button>
+                    <button class="btn btn-light" onclick="switchTab('حلقات قرانية')">حلقات قرانية</button>
+                    <button class="btn btn-light" onclick="switchTab('علوم شرعية')">علوم شرعية</button>
+                    <button class="btn btn-light" onclick="switchTab('نور البيان')">نور البيان</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th onclick="requestSort('name')" style="cursor:pointer;">الاسم ↕</th>
+                            <th onclick="requestSort('activity')" style="cursor:pointer;">الموعد ↕</th>
+                            <th onclick="requestSort('status')" style="cursor:pointer;">الحالة ↕</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="pages/attendance.js"></script>
+</body>
+</html>

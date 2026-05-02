@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل التقدم اليومي - دار مكة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" class="logo-img" alt="شعار دار مكة">
+                <span>دار مكة</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-item">الرئيسية</a></li>
+                    <li><a href="students.html" class="nav-item">إدارة الطلاب</a></li>
+                    <li><a href="attendance.html" class="nav-item">سجل الحضور</a></li>
+                    <li><a href="progress.html" class="nav-item active">سجل التقدم</a></li>
+                    <li><a href="results.html" class="nav-item">المتابعة الأكاديمية</a></li>
+                    <li><a href="finance.html" class="nav-item">الشؤون المالية</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>سجل التقدم والحفظ اليومي</h1>
+                <button class="btn btn-primary" id="addProgressBtn">إضافة تقدم جديد</button>
+            </header>
+
+            <div class="card" style="display: flex; gap: 1.5rem; align-items: center; padding: 1rem; margin-bottom: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0;">
+                <div style="display:flex; align-items:center; gap:0.8rem;">
+                    <label style="font-weight: 600; color: var(--primary); white-space:nowrap;">تصفية حسب الطالب:</label>
+                    <select id="studentFilter" class="form-control" style="width: 220px; padding: 0.4rem; border-radius: 6px;" onchange="renderProgressTable()">
+                        <option value="الكل">جميع الطلاب</option>
+                    </select>
+                </div>
+
+                <div style="height: 24px; width: 1px; background: #cbd5e1;"></div>
+
+                <div style="flex-grow: 1; display:flex; gap:0.5rem; overflow-x:auto;" id="activityTabs">
+                    <button class="btn btn-primary" onclick="switchTab('الكل')">الكل</button>
+                    <button class="btn btn-light" onclick="switchTab('دورة مكثفة')">دورة مكثفة</button>
+                    <button class="btn btn-light" onclick="switchTab('حلقات قرانية')">حلقات قرانية</button>
+                    <button class="btn btn-light" onclick="switchTab('علوم شرعية')">علوم شرعية</button>
+                    <button class="btn btn-light" onclick="switchTab('نور البيان')">نور البيان</button>
+                </div>
+            </div>
+
+            <div id="studentSummary"></div>
+
+            <div class="card">
+                <table id="progressTable">
+                    <thead>
+                        <tr>
+                            <th onclick="requestSort('date')" style="cursor:pointer;">التاريخ ↕</th>
+                            <th onclick="requestSort('studentId')" style="cursor:pointer;">اسم الطالب ↕</th>
+                            <th onclick="requestSort('activity')" style="cursor:pointer;">النشاط ↕</th>
+                            <th>ما تم حفظه/مراجعته</th>
+                            <th>الواجب القادم</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- مودال إضافة تقدم -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <h2>تسجيل تقدم يومي</h2>
+            <form id="progressForm">
+                <div class="form-group">
+                    <label>اسم الطالب</label>
+                    <input type="text" name="studentSearch" list="studentsList" required placeholder="ابحث عن الطالب...">
+                    <datalist id="studentsList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>النشاط</label>
+                    <select name="activity" id="modalActivitySelect" required></select>
+                </div>
+                <div class="grid-row">
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تم الحفظ/المراجعة</label>
+                        <input type="text" name="memorized" placeholder="مثال: سورة البقرة 1-10" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الواجب القادم</label>
+                    <input type="text" name="nextAssignment" placeholder="مثال: سورة البقرة 11-20">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-save">حفظ التقدم</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal('progressModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="pages/progress.js"></script>
+</body>
+</html>
